@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: teamsight-db
+    environment:
+      POSTGRES_USER: teamsight
+      POSTGRES_PASSWORD: teamsight
+      POSTGRES_DB: teamsight
+    ports:
+      - "5434:5432"
+    volumes:
+      - ts-pgdata:/var/lib/postgresql/data
+      - ./server/db-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teamsight"]
+      interval: 3s
+      retries: 20
+volumes:
+  ts-pgdata:
