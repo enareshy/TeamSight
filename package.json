@@ -5,7 +5,6 @@
   "scripts": {
     "db:up": "docker compose up -d db",
     "db:migrate": "npm run migrate -w server",
-    "seed": "npm run seed -w server",
     "dev": "concurrently -n server,web -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w web\"",
     "build": "npm run build -w server && npm run build -w web",
     "test": "npm test -w server && npm test -w web",

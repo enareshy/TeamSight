@@ -7,7 +7,6 @@
     "start": "node --env-file=.env dist/index.js",
     "build": "tsc -p tsconfig.json",
     "migrate": "tsx --env-file=.env src/migrate.ts",
-    "seed": "tsx --env-file=.env src/seed.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
